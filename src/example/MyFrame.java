@@ -14,7 +14,7 @@ import javax.swing.JPanel;
 
 /**
  * 
- * @Project Snakee
+ * @Project Snake
  * @Description Hladdu leikinn og endurnýjaðu hann stöðugt
  * @Author Sigurður Sigurðardóttir
  * @version Ekki viss
@@ -29,7 +29,7 @@ public class MyFrame extends JPanel implements KeyListener
 
 	public MyFrame()
 	{
-		jFrame.setIconImage(Toolkit.getDefaultToolkit().getImage(MyFrame.class.getResource("snake-logo.png")));
+		jFrame.setIconImage(Toolkit.getDefaultToolkit().getImage(MyFrame.class.getResource("pngs/snake-logo.png")));
 	}
 
 	public void loadFrame()
@@ -100,10 +100,10 @@ public class MyFrame extends JPanel implements KeyListener
 
 	public static class MySnake extends SnakeObject implements movable
 	{
-		// Leikjabreytan.
+		//
 		private int speed_XY;
 		private int length;
-		private int num; // ?
+		private int num; //
 		public int score = 0;
 
 		private static final BufferedImage IMG_SNAKE_HEAD = (BufferedImage) ImageUtil.images.get("snake-head-right");
@@ -118,7 +118,7 @@ public class MyFrame extends JPanel implements KeyListener
 			this.l = true;
 			this.x = x;
 			this.y = y;
-			this.i = ImageUtil.images.get("snake-body");
+			this.i = ImageUtil.images.get("/pngs/snake-body.png");
 			this.w = i.getWidth(null);
 			this.h = i.getHeight(null);
 
@@ -204,7 +204,7 @@ public class MyFrame extends JPanel implements KeyListener
 
 		public void move()
 		{
-			// láta kvikindið hreyfa sig
+			// Allows the snake to move
 			if (up)
 			{
 				y -= speed_XY;
@@ -277,6 +277,7 @@ public class MyFrame extends JPanel implements KeyListener
 
 	public abstract static class SnakeObject
 	{
+		// attributes are package-private
 		int x;
 		int y;
 		Image i;

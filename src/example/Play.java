@@ -17,13 +17,18 @@ import java.awt.event.KeyEvent;
 public class Play extends MyFrame
 {
 
-	private static final long serialVersionUID = -3641221053272056036L;
+	/*
+	*
+	* REMOVE: private static final long serialVersionUID = -3641221053272056036L;
+	*
+	*  */
+
 
 	public MySnake mySnake = new MySnake(100, 100);// x , y
 	public Food food = new Food();
 
-	public Image background = ImageUtil.images.get("UI-background");
-	public Image fail = ImageUtil.images.get("game-scene-01");
+	public Image background = ImageUtil.images.get("../pngs/UI-background");
+	public Image fail = ImageUtil.images.get("../jpgs/game-scene-01");
 
 	@Override
 	public void keyPressed(KeyEvent e)
@@ -38,7 +43,7 @@ public class Play extends MyFrame
 		super.paint(g);
 		g.drawImage(background, 0, 0, null);
 
-		// Ákveða stöðu leiksins.
+		// Determine the state of the game.
 		if (mySnake.l)
 		{
 			mySnake.draw(g);
