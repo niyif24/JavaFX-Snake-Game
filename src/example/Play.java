@@ -25,7 +25,6 @@ public class Play extends MyFrame
 	@Override
 	public void keyPressed(KeyEvent e)
 	{
-		super.keyPressed(e);
 		mySnake.keyPressed(e);
 	}
 
