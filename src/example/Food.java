@@ -6,7 +6,7 @@ import java.util.Random;
 public class Food extends MyFrame.SnakeObject
 {
 	public Food()	{
-		this.l= true;
+		this.alive = true;
 
 		this.image = ImageUtil.images.get(String.valueOf(new Random().nextInt(10)));
 
@@ -19,8 +19,8 @@ public class Food extends MyFrame.SnakeObject
 
 	public void eaten(MyFrame.MySnake mySnake)	{
 
-		if (mySnake.getRectangle().intersects(this.getRectangle()) && l && mySnake.l)		{
-			this.l = false;
+		if (mySnake.getRectangle().intersects(this.getRectangle()) && alive && mySnake.alive)		{
+			this.alive = false;
 			mySnake.changeLength(mySnake.getLength() + 1);
 			mySnake.score += 521;
 		}

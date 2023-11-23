@@ -16,14 +16,6 @@ import java.awt.event.KeyEvent;
 
 public class Play extends MyFrame
 {
-
-	/*
-	*
-	* REMOVE: private static final long serialVersionUID = -3641221053272056036L;
-	*
-	*  */
-
-
 	public MySnake mySnake = new MySnake(100, 100);// x , y
 	public Food food = new Food();
 
@@ -44,10 +36,10 @@ public class Play extends MyFrame
 		g.drawImage(background, 0, 0, null);
 
 		// Determine the state of the game.
-		if (mySnake.l)
+		if (mySnake.alive)
 		{
 			mySnake.draw(g);
-			if (food.l)
+			if (food.alive)
 			{
 				food.draw(g);
 				food.eaten(mySnake);

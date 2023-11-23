@@ -110,7 +110,7 @@ public class MyFrame extends JPanel implements KeyListener
 
 		public MySnake(int x, int y)
 		{
-			this.l = true;
+			this.alive = true;
 			this.x_coord = x;
 			this.y_coord = y;
 			this.image = ImageUtil.images.get("/pngs/snake-body.png");
@@ -239,7 +239,7 @@ public class MyFrame extends JPanel implements KeyListener
 				{
 					if (point.equals(point2) && point != point2)
 					{
-						this.l = false;
+						this.alive = false;
 					}
 				}
 			}
@@ -262,7 +262,7 @@ public class MyFrame extends JPanel implements KeyListener
 			boolean yOut = (y_coord <= 40 || y_coord >= (560 - height));
 			if (xOut || yOut)
 			{
-				l = false;
+				alive = false;
 			}
 		}
 	}
@@ -276,7 +276,8 @@ public class MyFrame extends JPanel implements KeyListener
 		int width;
 		int height;
 
-		public boolean l;
+		// refers to whether a food or snake object is active
+		public boolean alive;
 
 
 		public abstract void draw(Graphics g);
