@@ -34,9 +34,6 @@ public class MyFrame extends JPanel implements KeyListener
 
 	public void loadFrame()
 	{
-		/*
-		 * Komið í veg fyrir að myndin blikki.
-		 */
 		this.setDoubleBuffered(true);
 		jFrame.add(this);
 		jFrame.addKeyListener(this);
@@ -116,19 +113,16 @@ public class MyFrame extends JPanel implements KeyListener
 		public MySnake(int x, int y)
 		{
 			this.l = true;
-			this.x = x;
-			this.y = y;
-			this.i = ImageUtil.images.get("/pngs/snake-body.png");
-			this.w = i.getWidth(null);
-			this.h = i.getHeight(null);
+			this.x_coord = x;
+			this.y_coord = y;
+			this.image = ImageUtil.images.get("/pngs/snake-body.png");
+			this.width = image.getWidth(null);
+			this.height = image.getHeight(null);
 
 			this.speed_XY = 5;
 			this.length = 1;
 
-			/*
-			 * Attention : ?
-			 */
-			this.num = w / speed_XY;
+			this.num = width / speed_XY;
 			newImgSnakeHead = IMG_SNAKE_HEAD;
 
 		}
@@ -145,7 +139,7 @@ public class MyFrame extends JPanel implements KeyListener
 
 		public void keyPressed(KeyEvent e)
 		{
-			// athugaðu lykilinn
+			// Checks the key
 			switch (e.getKeyCode())
 			{
 			case KeyEvent.VK_UP:
@@ -207,16 +201,16 @@ public class MyFrame extends JPanel implements KeyListener
 			// Allows the snake to move
 			if (up)
 			{
-				y -= speed_XY;
+				y_coord -= speed_XY;
 			} else if (down)
 			{
-				y += speed_XY;
+				y_coord += speed_XY;
 			} else if (left)
 			{
-				x -= speed_XY;
+				x_coord -= speed_XY;
 			} else if (right)
 			{
-				x += speed_XY;
+				x_coord += speed_XY;
 			}
 
 		}
@@ -227,13 +221,13 @@ public class MyFrame extends JPanel implements KeyListener
 			outofBounds();
 			eatBody();
 
-			bodyPoints.add(new Point(x, y));
+			bodyPoints.add(new Point(x_coord, y_coord));
 
 			if (bodyPoints.size() == (this.length + 1) * num)
 			{
 				bodyPoints.remove(0);
 			}
-			g.drawImage(newImgSnakeHead, x, y, null);
+			g.drawImage(newImgSnakeHead, x_coord, y_coord, null);
 			drawBody(g);
 
 			move();
@@ -260,14 +254,14 @@ public class MyFrame extends JPanel implements KeyListener
 			for (int i = length; i >= num; i -= num)
 			{
 				Point point = bodyPoints.get(i);
-				g.drawImage(this.i, point.x, point.y, null);
+				g.drawImage(this.image, point.x, point.y, null);
 			}
 		}
 
 		private void outofBounds()
 		{
-			boolean xOut = (x <= 0 || x >= (870 - w));
-			boolean yOut = (y <= 40 || y >= (560 - h));
+			boolean xOut = (x_coord <= 0 || x_coord >= (870 - width));
+			boolean yOut = (y_coord <= 40 || y_coord >= (560 - height));
 			if (xOut || yOut)
 			{
 				l = false;
@@ -278,11 +272,11 @@ public class MyFrame extends JPanel implements KeyListener
 	public abstract static class SnakeObject
 	{
 		// attributes are package-private
-		int x;
-		int y;
-		Image i;
-		int w;
-		int h;
+		int x_coord;
+		int y_coord;
+		Image image;
+		int width;
+		int height;
 
 		public boolean l;
 
@@ -291,7 +285,7 @@ public class MyFrame extends JPanel implements KeyListener
 
 		public Rectangle getRectangle()
 		{
-			return new Rectangle(x, y, w, h);
+			return new Rectangle(x_coord, y_coord, width, height);
 		}
 	}
 }

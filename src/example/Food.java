@@ -11,15 +11,15 @@ public class Food extends MyFrame.SnakeObject
 
 
 	public Food()	{
-		this.l = true;
+		this.l= true;
 
-		this.i = ImageUtil.images.get(String.valueOf(new Random().nextInt(10)));
+		this.image = ImageUtil.images.get(String.valueOf(new Random().nextInt(10)));
 
-		this.w = i.getWidth(null);
-		this.h = i.getHeight(null);
+		this.width = image.getWidth(null);
+		this.height = image.getHeight(null);
 
-		this.x = (int) (Math.random() * (870 - w + 10));
-		this.y = (int) (Math.random() * (560 - h - 40));
+		this.x_coord = (int) (Math.random() * (870 -  + 10));
+		this.y_coord = (int) (Math.random() * (560 - height - 40));
 	}
 
 	public void eaten(MyFrame.MySnake mySnake)	{
@@ -33,6 +33,6 @@ public class Food extends MyFrame.SnakeObject
 	@Override
 	public void draw(Graphics g)
 	{
-		g.drawImage(i, x, y, null);
+		g.drawImage(image, x_coord, y_coord, null);
 	}
 }
