@@ -76,21 +76,18 @@ public class MyFrame extends JPanel implements KeyListener
 	public void keyTyped(KeyEvent e)
 	{
 		// TODO Auto-generated method stub
-
 	}
 
 	@Override
 	public void keyPressed(KeyEvent e)
 	{
 		// TODO Auto-generated method stub
-
 	}
 
 	@Override
 	public void keyReleased(KeyEvent e)
 	{
 		// TODO Auto-generated method stub
-
 	}
 
 	public static class MySnake extends SnakeObject implements movable
@@ -98,7 +95,7 @@ public class MyFrame extends JPanel implements KeyListener
 		//
 		private int speed_XY;
 		private int length;
-		private int num; //
+		private int num;
 		public int score = 0;
 
 		private static final BufferedImage IMG_SNAKE_HEAD = (BufferedImage) ImageUtil.images.get("snake-head-right");
