@@ -1,4 +1,4 @@
-package example;
+package snake;
 
 import java.awt.Graphics;
 import java.util.Random;

@@ -1,4 +1,4 @@
-package example;
+package snake;
 
 import java.io.BufferedInputStream;
 import java.io.FileInputStream;

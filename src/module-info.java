@@ -1,10 +1,10 @@
 module coursework.comp2013 {
 
-    opens example;
-    opens example.gameSource;
-    opens example.jpgs;
-    opens example.mp3;
-    opens example.pngs;
+    opens snake;
+    opens snake.gameSource;
+    opens snake.jpgs;
+    opens snake.mp3;
+    opens snake.pngs;
 
     // Specifying the dependencies this module on other modules
     requires java.desktop;

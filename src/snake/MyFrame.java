@@ -1,4 +1,4 @@
-package example;
+package snake;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;
@@ -13,12 +13,12 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 /**
- * 
+ *
  * @Project Snake
- * @Description Hladdu leikinn og endurnýjaðu hann stöðugt
- * @Author Sigurður Sigurðardóttir
- * @version Ekki viss
- */ 
+ * @Description Loads game and refreshes consistently
+ * @Author Oluniyi Fakoyede
+ * @version 2.1
+ */
 
 
 public class MyFrame extends JPanel implements KeyListener
@@ -36,7 +36,7 @@ public class MyFrame extends JPanel implements KeyListener
 		jFrame.add(this);
 		jFrame.addKeyListener(this);
 
-		jFrame.setTitle("Snakee Yipee");
+		jFrame.setTitle("Snake Game");
 		jFrame.setSize(870, 560);
 		jFrame.setLocationRelativeTo(null);
 		jFrame.addWindowListener(new WindowAdapter()// loka
@@ -110,7 +110,7 @@ public class MyFrame extends JPanel implements KeyListener
 			this.alive = true;
 			this.x_coord = x;
 			this.y_coord = y;
-			this.image = ImageUtil.images.get("/pngs/snake-body.png");
+			this.image = ImageUtil.images.get("snake-body.png");
 			this.width = image.getWidth(null);
 			this.height = image.getHeight(null);
 

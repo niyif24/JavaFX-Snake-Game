@@ -1,4 +1,4 @@
-package example;
+package snake;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -7,20 +7,21 @@ import java.awt.Image;
 import java.awt.event.KeyEvent;
 
 /**
- * 
- * @Project Snakee
- * @Description Spilaðu leikinn
- * @Author Sigurður Sigurðardóttir
- * @version Ekki viss
- */ 
+ *
+ * @Project Snake
+ * @Description Starts a new instance of snake game
+ * @Author Oluniyi Fakoyede
+ * @version 2.1
+ */
+
 
 public class Play extends MyFrame
 {
 	public MySnake mySnake = new MySnake(100, 100);// x , y
 	public Food food = new Food();
 
-	public Image background = ImageUtil.images.get("../pngs/UI-background");
-	public Image fail = ImageUtil.images.get("../jpgs/game-scene-01");
+	public Image background = ImageUtil.images.get("UI-background");
+	public Image fail = ImageUtil.images.get("game-scene-01");
 
 	@Override
 	public void keyPressed(KeyEvent e)
@@ -63,7 +64,7 @@ public class Play extends MyFrame
 	public static void main(String[] args)
 	{
 		new Play().loadFrame();
-		MusicPlayer.getMusicPlay("src/example/frogger.mp3");
+		MusicPlayer.getMusicPlay("src/snake/frogger.mp3");
 
 	}
 /*	
