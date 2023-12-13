@@ -12,11 +12,13 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import java.awt.*;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -156,7 +158,7 @@ public class View
         this.canvas = new Canvas(model.getGameWidth(), model.getGameHeight());
         this.hBox = new HBox();
         this.scoreLabel = new Label("SCORE: "+snake.getScore());
-        this.highscoreLabel = new Label("HIGH SCORE: 0");
+        this.highscoreLabel = new Label("HIGH SCORE: "+model.getHighscore());
 
         canvas.setFocusTraversable(true);
         canvas.setOnKeyPressed(keyEvent -> { controller.keyPressed(keyEvent.getCode()); });

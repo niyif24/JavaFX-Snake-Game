@@ -122,7 +122,6 @@ public class Controller
             difference = snake.getX_coord() + snake.getSpeed_XY();
             snake.setX_coord(difference);
         }
-        System.out.println("Xcord:" + snake.getX_coord() + "ycord:" + snake.getY_coord());
 
         eatenBody(snake);
         outOfBounds();
@@ -136,7 +135,6 @@ public class Controller
     public void eatenFood(Snake snake)
     {
         Food food = model.getFood();
-        Label score = view.getScoreLabel();
 
         // check if the bounds of the rectangles (food and snake) intersect
         if (snake.getRectangle().getBoundsInParent().intersects(food.getRectangle().getBoundsInParent()) && food.getAlive() && snake.getAlive())
@@ -144,11 +142,32 @@ public class Controller
             food.setAlive(false);
             snake.setLength(snake.getLength() + 1);
             snake.setScore(snake.getScore() + 1);
-            score.setText("SCORE: "+snake.getScore());
+            handleScore(snake);
 
             // increasing the speed of snake every 10 points
             if(snake.getScore() % 10 == 0 && snake.getAlive()) { snake.setSpeed_XY( snake.getSpeed_XY() + 1 ); }
         }
+    }
+
+    /**
+     *
+     * @param snake Snake object
+     */
+    private void handleScore(Snake snake)
+    {
+        Label score = view.getScoreLabel();
+        Label highScore = view.getHighscoreLabel();
+
+        score.setText("SCORE: "+snake.getScore());
+
+        // increments snake score and high score at the same time
+        if(snake.getScore() == model.getHighscore())
+        {
+            score.setText("SCORE: "+snake.getScore());
+            highScore.setText("HIGH SCORE: "+snake.getScore());
+            model.setHighscore(model.getHighscore() + 1);
+        }
+
     }
 
     /**
