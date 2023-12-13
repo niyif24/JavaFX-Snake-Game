@@ -5,8 +5,17 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Entry point of program
+ */
 public class SnakeMain extends Application
 {
+    /**
+     * Start the game and instantiates all components of MVC design pattern
+     *
+     * @param primaryStage Where the UI will be displayed
+     * @throws IOException
+     */
     @Override
     public void start(Stage primaryStage) throws IOException
     {

@@ -2,8 +2,13 @@ package com.snake.snakegamev2;
 
 import javafx.scene.image.Image;
 import javafx.scene.shape.Rectangle;
-
 import java.util.Random;
+
+/**
+ * Food game object
+ *
+ * @author Niyi Fakoyede
+ */
 
 public class Food
 {
@@ -40,6 +45,12 @@ public class Food
     public void setHeight(int h) { height = h; }
     public void setAlive (boolean x) { isAlive = x; }
 
+    /**
+     * Constructor method of food object
+     *
+     * @param gameWidth Used to get the range to place the food in a random X co-ordinate
+     * @param gameHeight Used to get the range place the food in a random Y co-ordinate
+     */
     public Food(int gameWidth, int gameHeight)
     {
         this.isAlive = true;

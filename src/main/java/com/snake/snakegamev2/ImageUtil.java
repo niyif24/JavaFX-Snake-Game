@@ -4,6 +4,12 @@ import java.util.HashMap;
 import java.util.Map;
 import javafx.scene.image.Image;
 
+/**
+ * Stores all the images used within the game
+ *
+ * @author Niyi Fakoyede
+ */
+
 public class ImageUtil
 {
     public static Map<String, Image> images = new HashMap<>();
@@ -34,5 +40,6 @@ public class ImageUtil
         images.put("16", new Image("/food-watermelon.png"));
         images.put("UI-background", new Image ("/UI-background.png"));
         images.put("game-scene-01", new Image ("/ending-screen.jpg"));
+        images.put("main-menu", new Image("/snake-screen.jpg"));
     }
 }
