@@ -3,12 +3,10 @@ package com.snake.snakegamev2;
 import javafx.animation.AnimationTimer;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
-import javafx.scene.text.Font;
 
 import java.awt.*;
-import java.awt.geom.Point2D;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Controller component of MVC design pattern
@@ -19,6 +17,7 @@ public class Controller
 {
     private Model model;
     private View view;
+    private boolean changed = false;
 
     /**
      * Initialise the controller object responsible for handling game logic and functionality
@@ -31,8 +30,6 @@ public class Controller
         this.model = model;
         this.view = view;
     }
-
-    // acknowledging button presses
 
     /**
      * Handles keys presses by the user
@@ -157,15 +154,20 @@ public class Controller
     {
         Label score = view.getScoreLabel();
         Label highScore = view.getHighscoreLabel();
+        Map<Integer, String[]> highScores = model.getMapHighScore();
+        int highestLowest = Integer.parseInt(highScores.get(highScores.size())[0]);
+
+        // checking if player a reached top 10 scores
+        if(snake.getScore() > highestLowest) { changed = true; }
 
         score.setText("SCORE: "+snake.getScore());
 
         // increments snake score and high score at the same time
-        if(snake.getScore() == model.getHighscore())
+        if(snake.getScore() == model.getDummyHighscore())
         {
             score.setText("SCORE: "+snake.getScore());
             highScore.setText("HIGH SCORE: "+snake.getScore());
-            model.setHighscore(model.getHighscore() + 1);
+            model.setDummyHighscore(model.getDummyHighscore() + 1);
         }
 
     }
@@ -202,14 +204,42 @@ public class Controller
     }
 
     /**
-     * Stops the game loop
+     * Stops the game loop and performs cleanup operations
      */
     public void handleGameOver()
     {
+        Snake snake = model.getSnake();
         AnimationTimer gameLoop = view.getGameLoop();
+
+        // checking if we need to update high score leaderboard
+        if(changed) { handleHighScore(snake); }
 
         // stops animation timer
         gameLoop.stop();
+    }
+
+    public void handleHighScore(Snake snake)
+    {
+        int snakeScore = snake.getScore();
+        Map<Integer, String[]> highScores = model.getMapHighScore();
+        boolean updated = false; // represents update to high score board
+
+        // re-ordering high score within hashmap
+        for (int i = 1; i < highScores.size(); i++)
+        {
+            if(snakeScore > Integer.parseInt(highScores.get(i)[0]) && !updated)
+            {
+                String[] newValue = {String.valueOf(snakeScore), "Mikey"};
+                highScores.put(i, newValue);
+                updated = true;
+            }
+
+            // shifting other high scores one position
+            if(updated) { highScores.put(i+1, highScores.get(i)); }
+        }
+
+        // writes updates scores to txt file
+        if(changed){ model.writeToHighScore(); }
     }
 
     /**

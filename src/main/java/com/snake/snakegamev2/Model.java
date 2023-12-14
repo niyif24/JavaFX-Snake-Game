@@ -1,10 +1,9 @@
 package com.snake.snakegamev2;
 
 
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Model component of the MVC design pattern
@@ -25,16 +24,19 @@ public class Model
     private int gameWidth;
     private int gameHeight;
 
-    private int[] highscore;
+    private int[] dummyHighscore;
     private boolean paused;
 
+    private static Map<Integer, String[]> highScores = new HashMap<>();
 
     // GETTERS
     public int getGameWidth() { return gameWidth; }
     public int getGameHeight() { return gameHeight; }
     public Snake getSnake() { return snake; }
     public Food getFood() { return food; }
-    public int getHighscore() { return highscore[0]; }
+    public int getDummyHighscore() { return dummyHighscore[0]; }
+    public int[] getHighScores() { return dummyHighscore; }
+    public Map<Integer, String[]> getMapHighScore() { return highScores; }
     public boolean getPaused() { return paused; }
 
     // SETTERS
@@ -42,7 +44,7 @@ public class Model
     public void setGameHeight(int y) { gameHeight = y; }
     public void setSnake(Snake s) { snake = s; }
     public void setFood(Food f) { food = f; }
-    public void setHighscore (int x) { highscore[0] = x; }
+    public void setDummyHighscore(int x) { dummyHighscore[0] = x; }
     public void setPaused(boolean b) { paused = b; }
 
     /**
@@ -60,20 +62,43 @@ public class Model
         this.gameHeight = 400;
         this.food = new Food(gameWidth, gameHeight);
         this.paused = false;
-        highscore = new int[]{1, 0, 0, 0, 0};
+        dummyHighscore = new int[]{1, 0, 0, 0, 0};
         // readInHighScore();
+    }
+
+    public void writeToHighScore()
+    {
+        String line;
+
+        try (FileWriter fileWriter = new FileWriter("/highscores.txt");
+             BufferedWriter bufferedWriter = new BufferedWriter(fileWriter)) {
+
+            // Iterate through the entries using entrySet()
+            for (Integer entry : highScores.keySet()) {
+                String[] values = highScores.get(entry);
+                line = String.format("%s,%s", values[0], values[1]);
+
+                bufferedWriter.write(line);
+                bufferedWriter.newLine(); // new line for each entry
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace(); // Handle the exception based on your application's needs
+        }
     }
 
     public void readInHighScore()
     {
-        int count = 0;
-        try (FileReader fileReader = new FileReader("highscores.txt");
+        int count = 1;
+        String line;
+
+        try (FileReader fileReader = new FileReader("/highscores.txt");
              BufferedReader bufferedReader = new BufferedReader(fileReader)) {
 
-            String line;
             while ((line = bufferedReader.readLine()) != null) {
-                highscore[count++] = Integer.parseInt(line);
-                System.out.println(highscore[count]);
+                // splitting up the string into score and name
+               String[] scoreAndName = line.split(",");
+               highScores.put(count++, scoreAndName);
             }
 
         } catch (IOException e) {
