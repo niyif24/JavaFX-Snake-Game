@@ -2,16 +2,16 @@
 
 
 
-# Snake Game by [Your Name]
+# Snake Game by Oluniyi Fakoyede
 
 ## 1. Project Title + Author Name
 
 **Project Title:** Snake Game  
-**Author:** [Your Name]
+**Author:** Oluniyi Fakoyede
 
 ## 2. Brief Project Description
 
-This project is a classic Snake Game implemented in [programming language of your choice]. The game provides a simple yet entertaining experience where players control a snake to eat food and grow longer while avoiding collisions with the walls and the snake's own tail.
+This project is a classic Snake Game implemented in Java. The game provides a simple yet entertaining experience where players control a snake to eat food and grow longer while avoiding collisions with the walls and the snake's own tail.
 
 ## 3. How to Install and Run the Project
 
