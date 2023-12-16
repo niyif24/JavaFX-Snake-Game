@@ -28,7 +28,9 @@ This project is a classic Snake Game implemented in Java. The game provides a si
     cd src
     cd main
     cd java
-    cd com.snake.snakegamev2
+    cd com
+    cd snake
+    cd snakegamev2
     ```
 
 ### Running the Game
