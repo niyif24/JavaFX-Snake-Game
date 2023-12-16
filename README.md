@@ -1,7 +1,6 @@
 # COMP 2013 Coursework
 
 
-
 # Snake Game by Oluniyi Fakoyede
 
 ## 1. Project Title + Author Name
@@ -20,28 +19,26 @@ This project is a classic Snake Game implemented in Java. The game provides a si
 1. Clone the repository to your local machine:
 
     ```bash
-    git clone https://github.com/your-username/snake-game.git
+    git clone https://projects.cs.nott.ac.uk/psyof3/comp-2013-coursework
     ```
 
 2. Navigate to the project directory:
 
     ```bash
-    cd snake-game
+    cd src
+    cd main
+    cd java
+    cd com.snake.snakegamev2
     ```
 
 ### Running the Game
 
 1. Run the game script:
 
-    ```bash
-    python snake_game.py
-    ```
+  Navigate to program entry point file (SnakeMain) and run the program is desired IDE
 
-   Make sure you have [dependencies] installed. If not, install them using:
+  Make sure you have [dependencies] installed. If not, install them using:
 
-    ```bash
-    pip install -r requirements.txt
-    ```
 
 2. Enjoy the Snake Game!
 
