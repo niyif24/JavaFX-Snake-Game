@@ -66,6 +66,9 @@ public class Model
         // readInHighScore();
     }
 
+    /**
+     *
+     */
     public void writeToHighScore()
     {
         String line;
@@ -87,6 +90,9 @@ public class Model
         }
     }
 
+    /**
+     *
+     */
     public void readInHighScore()
     {
         int count = 1;

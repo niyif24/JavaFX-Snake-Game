@@ -91,8 +91,6 @@ public class Controller
         }
     }
 
-    // allows snake to move
-
     /**
      *  Allows for the snake to move
      */
@@ -218,6 +216,10 @@ public class Controller
         gameLoop.stop();
     }
 
+    /**
+     *
+     * @param snake
+     */
     public void handleHighScore(Snake snake)
     {
         int snakeScore = snake.getScore();
