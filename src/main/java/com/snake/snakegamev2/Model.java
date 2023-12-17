@@ -57,8 +57,7 @@ public class Model
         this.gameHeight = 400;
         this.food = new Food(gameWidth, gameHeight);
         this.paused = false;
-        dummyHighscore = new int[]{1, 0, 0, 0, 0};
-        // readInHighScore();
+        readInHighScore();
     }
 
     /**
@@ -68,7 +67,7 @@ public class Model
     {
         String line;
 
-        try (FileWriter fileWriter = new FileWriter("/highscores.txt");
+        try (FileWriter fileWriter = new FileWriter("/com/snake/snakegamev2/highscores.txt");
              BufferedWriter bufferedWriter = new BufferedWriter(fileWriter)) {
 
             // Iterate through the entries using entrySet()
@@ -93,7 +92,7 @@ public class Model
         int count = 1;
         String line;
 
-        try (FileReader fileReader = new FileReader("/highscores.txt");
+        try (FileReader fileReader = new FileReader("/com/snake/snakegamev2/highscores.txt");
              BufferedReader bufferedReader = new BufferedReader(fileReader)) {
 
             while ((line = bufferedReader.readLine()) != null) {

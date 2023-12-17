@@ -153,10 +153,10 @@ public class Controller
         Label score = view.getScoreLabel();
         Label highScore = view.getHighscoreLabel();
         Map<Integer, String[]> highScores = model.getMapHighScore();
-        int highestLowest = Integer.parseInt(highScores.get(highScores.size())[0]);
+        int lowestHighest = Integer.parseInt(highScores.get(highScores.size())[0]);
 
         // checking if player a reached top 10 scores
-        if(snake.getScore() > highestLowest) { changed = true; }
+        if(snake.getScore() > lowestHighest) { changed = true; }
 
         score.setText("SCORE: "+snake.getScore());
 
@@ -225,23 +225,29 @@ public class Controller
         int snakeScore = snake.getScore();
         Map<Integer, String[]> highScores = model.getMapHighScore();
         boolean updated = false; // represents update to high score board
+        String[] storedValue, writeValue = {};
 
         // re-ordering high score within hashmap
         for (int i = 1; i < highScores.size(); i++)
         {
             if(snakeScore > Integer.parseInt(highScores.get(i)[0]) && !updated)
             {
-                String[] newValue = {String.valueOf(snakeScore), "Mikey"};
+                writeValue = highScores.get(i);
+                String[] newValue = {String.valueOf(snakeScore), "Placeholder"};
                 highScores.put(i, newValue);
                 updated = true;
             }
 
             // shifting other high scores one position
-            if(updated) { highScores.put(i+1, highScores.get(i)); }
+            if(updated)
+            {   storedValue = highScores.get(i+1);
+                highScores.put(i+1, writeValue);
+                writeValue = storedValue;
+            }
         }
 
         // writes updates scores to txt file
-        if(changed){ model.writeToHighScore(); }
+        model.writeToHighScore();
     }
 
     /**
