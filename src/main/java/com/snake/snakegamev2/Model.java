@@ -21,10 +21,10 @@ public class Model
     private Snake snake;
     private Food food;
 
-    private int gameWidth;
-    private int gameHeight;
+    private int gameWidth; // no setter method
+    private int gameHeight; // no setter method
 
-    private int[] dummyHighscore;
+    private int[] dummyHighscore; // no getter or setter method
     private boolean paused;
 
     private static Map<Integer, String[]> highScores = new HashMap<>();
@@ -34,17 +34,12 @@ public class Model
     public int getGameHeight() { return gameHeight; }
     public Snake getSnake() { return snake; }
     public Food getFood() { return food; }
-    public int getDummyHighscore() { return dummyHighscore[0]; }
-    public int[] getHighScores() { return dummyHighscore; }
     public Map<Integer, String[]> getMapHighScore() { return highScores; }
     public boolean getPaused() { return paused; }
 
     // SETTERS
-    public void setGameWidth(int x) { gameWidth = x; }
-    public void setGameHeight(int y) { gameHeight = y; }
     public void setSnake(Snake s) { snake = s; }
     public void setFood(Food f) { food = f; }
-    public void setDummyHighscore(int x) { dummyHighscore[0] = x; }
     public void setPaused(boolean b) { paused = b; }
 
     /**

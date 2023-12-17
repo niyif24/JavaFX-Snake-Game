@@ -25,57 +25,36 @@ import java.util.List;
  */
 public class View
 {
-
     // Model
     Model model;
-
     // Controller
     Controller controller;
 
     private AnimationTimer gameLoop;
     private Scene scene;
-    private BorderPane root;
-    private Canvas canvas;
-    private HBox hBox;
-    private Stage stage;
-    private Label scoreLabel;
-    private Label highscoreLabel;
+    private BorderPane root; // no getter or setter method
+    private Canvas canvas; // no getter or setter method
+    private HBox hBox; // no getter or setter method
+    private Stage stage; // no getter or setter method
+    private Label scoreLabel; // no setter method
+    private Label highscoreLabel; // no setter method
 
     /* UI layout:
        stage -> scene -> BorderPane(root) -> nodes(canvas, hBox) -> Game objects(snake, food)
      */
 
     // Load the image
-    private Image background = ImageUtil.images.get("UI-background");
-    private Image fail = ImageUtil.images.get("game-scene-01");
+    private Image background = ImageUtil.images.get("UI-background"); // no getter or setter method
+    private Image fail = ImageUtil.images.get("game-scene-01"); // no getter or setter method
 
     // GETTERS
     public AnimationTimer getGameLoop() { return gameLoop; }
     public Scene getScene() { return scene; }
-    public BorderPane getRoot() { return root; }
-    public Canvas getCanvas() { return canvas; }
-    public HBox gethBox() { return hBox; }
-    public Image getBackground() { return background; }
-    public Image getFail() { return fail; }
     public Label getScoreLabel() { return scoreLabel; }
     public Label getHighscoreLabel() { return highscoreLabel; }
 
     // SETTERS
-    public void setGameLoop(AnimationTimer g) { gameLoop = g; }
-
     public void setScene(Scene s) { scene = s; }
-
-    public void setRoot(BorderPane r) { root = r; }
-
-    public void setCanvas(Canvas c) { canvas = c; }
-
-    public void sethBox(HBox v) { hBox = v; }
-
-    public void setBackground(Image bg) { background = bg; }
-
-    public void setFail(Image f) { fail = f; }
-    public void setScoreLabel(Label l) { scoreLabel = l; }
-    public void setHighscoreLabel(Label l) { highscoreLabel = l; }
 
     /**
      * Initialise the view object responsible for providing the UI for the game

@@ -18,14 +18,14 @@ public class Snake
     private int y_coord;
     private Image image;
     private int width;
-    private int height;
+    private int height; // no setter method
     private boolean isAlive;
     private int speed_XY;
     private int length;
     private int rotate = 0;
-    private int padding;
+    private int padding; // no setter method
     private int score = 0;
-    private List<Point> bodyPoints;
+    private List<Point> bodyPoints; // no setter method
     private boolean up, down, left, right = true;
 
     // GETTERS
@@ -53,14 +53,11 @@ public class Snake
     public void setY_coord(int y) { y_coord = y; }
     public void setImage(Image i) { image = i; }
     public void setWidth(int w) { width = w; }
-    public void setHeight(int h) { height = h; }
     public void setAlive(boolean alive) { isAlive = alive; }
     public void setSpeed_XY(int speed) { speed_XY = speed; }
     public void setLength(int l) { length = l; }
     public void setRotate(int r) { rotate = r; }
-    public void setPadding(int n) { padding = n; }
     public void setScore(int s) { score = s; }
-    public void setBodyPoints(List<Point> bp) { bodyPoints = bp; }
     public void setUp(boolean u) { up = u; }
     public void setDown(boolean d) { down = d; }
     public void setLeft(boolean l) { left = l; }
