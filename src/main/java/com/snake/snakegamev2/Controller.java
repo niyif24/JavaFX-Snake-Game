@@ -161,11 +161,11 @@ public class Controller
         score.setText("SCORE: "+snake.getScore());
 
         // increments snake score and high score at the same time
-        if(snake.getScore() == model.getDummyHighscore())
+        if(snake.getScore() == Integer.parseInt(highScores.get(1)[0]))
         {
             score.setText("SCORE: "+snake.getScore());
             highScore.setText("HIGH SCORE: "+snake.getScore());
-            model.setDummyHighscore(model.getDummyHighscore() + 1);
+            highScores.get(1)[0] = String.valueOf(snake.getScore());
         }
 
     }
