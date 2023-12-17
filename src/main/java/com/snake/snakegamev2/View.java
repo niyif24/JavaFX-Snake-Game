@@ -155,7 +155,7 @@ public class View
         this.canvas = new Canvas(model.getGameWidth(), model.getGameHeight());
         this.hBox = new HBox();
         this.scoreLabel = new Label("SCORE: "+snake.getScore());
-        this.highscoreLabel = new Label("HIGH SCORE: "+model.getMapHighScore().get(1)[0]);
+        this.highscoreLabel = new Label("HIGH SCORE: "+model.getDummyHighscore());
 
         canvas.setFocusTraversable(true);
         canvas.setOnKeyPressed(keyEvent -> { controller.keyPressed(keyEvent.getCode()); });
