@@ -82,8 +82,9 @@ public class Controller
                     view.pausedView();
                 }
                 else{
-                    gameLoop.start();
                     model.setPaused(false);
+                    view.pausedView();
+                    gameLoop.start();
                 }
             }
             default -> {
@@ -136,7 +137,6 @@ public class Controller
         {
             food.setAlive(false);
             snake.setLength(snake.getLength() + 1);
-            snake.setScore(snake.getScore() + 1);
             handleScore(snake);
 
             // increasing the speed of snake every 10 points
@@ -158,16 +158,21 @@ public class Controller
         // checking if player a reached top 10 scores
         if(snake.getScore() > lowestHighest) { changed = true; }
 
-        score.setText("SCORE: "+snake.getScore());
-
         // increments snake score and high score at the same time
+        System.out.println(Integer.parseInt(highScores.get(1)[0]));
+        System.out.println(snake.getScore());
         if(snake.getScore() == Integer.parseInt(highScores.get(1)[0]))
         {
+            snake.setScore(snake.getScore() + 1);
             score.setText("SCORE: "+snake.getScore());
             highScore.setText("HIGH SCORE: "+snake.getScore());
             highScores.get(1)[0] = String.valueOf(snake.getScore());
         }
-
+        else
+        {
+            snake.setScore(snake.getScore() + 1);
+            score.setText("SCORE: "+snake.getScore());
+        }
     }
 
     /**
@@ -202,7 +207,7 @@ public class Controller
     }
 
     /**
-     * Stops the game loop and performs cleanup operations
+     * Stops the game loop and performs after gameplay management
      */
     public void handleGameOver()
     {
@@ -222,7 +227,7 @@ public class Controller
      */
     public void handleHighScore(Snake snake)
     {
-        int snakeScore = snake.getScore();
+        int playerPosition = 0, snakeScore = snake.getScore();
         Map<Integer, String[]> highScores = model.getMapHighScore();
         boolean updated = false; // represents update to high score board
         String[] storedValue, writeValue = {};
@@ -234,6 +239,7 @@ public class Controller
             {
                 writeValue = highScores.get(i);
                 String[] newValue = {String.valueOf(snakeScore), "Placeholder"};
+                playerPosition = i;
                 highScores.put(i, newValue);
                 updated = true;
             }
@@ -245,6 +251,10 @@ public class Controller
                 writeValue = storedValue;
             }
         }
+
+        // gets players name to input into high score rank
+        view.getPlayerName();
+        highScores.get(playerPosition)[1] = view.getEnteredName();
 
         // writes updates scores to txt file
         model.writeToHighScore();

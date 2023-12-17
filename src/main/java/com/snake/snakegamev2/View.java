@@ -6,11 +6,13 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
@@ -38,6 +40,8 @@ public class View
     private Stage stage; // no getter or setter method
     private Label scoreLabel; // no setter method
     private Label highscoreLabel; // no setter method
+    private Button restartButton = new Button("Restart Game");
+    private String enteredName;
 
     /* UI layout:
        stage -> scene -> BorderPane(root) -> nodes(canvas, hBox) -> Game objects(snake, food)
@@ -52,6 +56,7 @@ public class View
     public Scene getScene() { return scene; }
     public Label getScoreLabel() { return scoreLabel; }
     public Label getHighscoreLabel() { return highscoreLabel; }
+    public String getEnteredName() { return enteredName; }
 
     // SETTERS
     public void setScene(Scene s) { scene = s; }
@@ -167,7 +172,14 @@ public class View
 
     public void pausedView()
     {
-        GraphicsContext gc = canvas.getGraphicsContext2D();
+        if(model.getPaused()){ hBox.getChildren().addAll(restartButton); }
+        else { hBox.getChildren().remove(restartButton); }
+
+        // handle button click event
+        restartButton.setOnAction(e -> {
+            // goes back to main menu when button is pressed reinitialising model for the new game state
+            initialise(new Model(), new Controller(), stage);
+        });
     }
 
     /**
@@ -333,5 +345,41 @@ public class View
         root.setCenter(null);
         // set the StackPane in the center of the BorderPane
         root.setCenter(stackPane);
+    }
+
+    public void getPlayerName()
+    {
+        Stage secondaryStage = new Stage();
+        secondaryStage.setTitle("High Score");
+
+        // create UI components
+        Label nameLabel = new Label("You have achieved a top 10 score, enter your name:");
+       TextField nameTextField = new TextField();
+       Button submitButton = new Button("Submit");
+
+        // Create the layout
+        VBox layout = new VBox(10);
+        layout.getChildren().addAll(nameLabel, nameTextField, submitButton);
+
+        // Center the button on the screen
+        StackPane root = new StackPane();
+        root.getChildren().add(layout);
+
+        // Set the scene
+        Scene scene = new Scene(root, 300, 200);
+        secondaryStage.setScene(scene);
+
+        // Event handler for the submit button
+        submitButton.setOnAction(e -> {
+            // Get and sanitize the entered name
+            enteredName = nameTextField.getText().trim();
+
+            // Check if the TextField is not empty
+            if (enteredName.isEmpty()) { getPlayerName(); }
+            secondaryStage.close();
+        });
+
+        // Show the stage
+        secondaryStage.show();
     }
 }

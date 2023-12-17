@@ -2,6 +2,7 @@ package com.snake.snakegamev2;
 
 
 import java.io.*;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -66,8 +67,9 @@ public class Model
     public void writeToHighScore()
     {
         String line;
+        String filePath = "com" + File.separator + "snake" + File.separator + "snakegamev2" + File.separator + "highscores.txt";
 
-        try (FileWriter fileWriter = new FileWriter("/com/snake/snakegamev2/highscores.txt");
+        try (FileWriter fileWriter = new FileWriter("src/main/java/com/snake/snakegamev2/highscores.txt");
              BufferedWriter bufferedWriter = new BufferedWriter(fileWriter)) {
 
             // Iterate through the entries using entrySet()
@@ -92,13 +94,15 @@ public class Model
         int count = 1;
         String line;
 
-        try (FileReader fileReader = new FileReader("/com/snake/snakegamev2/highscores.txt");
+        try (FileReader fileReader = new FileReader("src/main/java/com/snake/snakegamev2/highscores.txt");
              BufferedReader bufferedReader = new BufferedReader(fileReader)) {
 
             while ((line = bufferedReader.readLine()) != null) {
                 // splitting up the string into score and name
-               String[] scoreAndName = line.split(",");
-               highScores.put(count++, scoreAndName);
+                String[] scoreAndName = line.split(",");
+                System.out.println(Arrays.toString(scoreAndName));
+                highScores.put(count++, scoreAndName);
+
             }
 
         } catch (IOException e) {
