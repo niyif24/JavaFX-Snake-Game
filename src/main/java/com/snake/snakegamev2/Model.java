@@ -62,7 +62,7 @@ public class Model
     }
 
     /**
-     *
+     * Writes top 10 highest scores to highscores text file
      */
     public void writeToHighScore()
     {
@@ -87,7 +87,7 @@ public class Model
     }
 
     /**
-     *
+     * Reads in top 10 highest scores from highscores text file
      */
     public void readInHighScore()
     {

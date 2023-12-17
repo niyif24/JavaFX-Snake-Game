@@ -145,6 +145,7 @@ public class Controller
     }
 
     /**
+     * Updates the score the game accordingly
      *
      * @param snake Snake object
      */
@@ -222,7 +223,7 @@ public class Controller
     }
 
     /**
-     *
+     * Re-orders highest scores list
      * @param snake
      */
     public void handleHighScore(Snake snake)

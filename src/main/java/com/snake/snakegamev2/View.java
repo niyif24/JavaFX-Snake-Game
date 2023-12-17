@@ -14,11 +14,13 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import java.awt.*;
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 /**
  * View component of MVC design pattern
@@ -106,6 +108,8 @@ public class View
             }
         });
 
+        displayHighScores(startingRoot);
+
         // Add the button to the startingRoot stack pane
         startingRoot.getChildren().addAll(imageView, startButton);
         StackPane.setAlignment(imageView, Pos.CENTER);
@@ -170,6 +174,25 @@ public class View
         startGameLoop(gc);
     }
 
+    /**
+     * Shows the top 10 highest scores on the home screen
+     */
+    private void displayHighScores(StackPane stackPane)
+    {
+        Map<Integer, String[]> scores = model.getMapHighScore();
+
+        for (Integer entry :scores.keySet())
+        {
+            String value = String.format("%s %s\n",scores.get(entry)[1], scores.get(entry)[0]);
+            Label score = new Label(value);
+            stackPane.getChildren().add(score);
+            stackPane.setAlignment(Pos.CENTER);
+        }
+    }
+
+    /**
+     * Alters the view depending on if the game is paused or not
+     */
     public void pausedView()
     {
         if(model.getPaused()){ hBox.getChildren().addAll(restartButton); }
@@ -347,6 +370,9 @@ public class View
         root.setCenter(stackPane);
     }
 
+    /**
+     * Display a pop-up screen for players who are in the top 10 highest score to enter their names.
+     */
     public void getPlayerName()
     {
         Stage secondaryStage = new Stage();
