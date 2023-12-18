@@ -44,6 +44,11 @@ public class Model
     public void setPaused(boolean b) { paused = b; }
 
     /**
+     * Model Constructor, on instantiation reads in games high scores
+     */
+    public Model() { readInHighScore(); }
+
+    /**
      * Initialise the model object responsible for storing all the data and state of the game
      *
      * @param controller Handles game logic and functionality
@@ -58,7 +63,6 @@ public class Model
         this.gameHeight = 400;
         this.food = new Food(gameWidth, gameHeight);
         this.paused = false;
-        readInHighScore();
     }
 
     /**
@@ -100,7 +104,6 @@ public class Model
             while ((line = bufferedReader.readLine()) != null) {
                 // splitting up the string into score and name
                 String[] scoreAndName = line.split(",");
-                System.out.println(Arrays.toString(scoreAndName));
                 highScores.put(count++, scoreAndName);
 
             }

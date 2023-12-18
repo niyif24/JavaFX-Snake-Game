@@ -1,6 +1,8 @@
 package com.snake.snakegamev2;
 
+import com.snake.snakegamev2.Controller;
 import javafx.animation.AnimationTimer;
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -14,7 +16,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
-import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import java.awt.*;
@@ -43,7 +44,7 @@ public class View
     private Label scoreLabel; // no setter method
     private Label highscoreLabel; // no setter method
     private Button restartButton = new Button("Restart Game");
-    private String enteredName;
+    private String enteredName = "";
 
     /* UI layout:
        stage -> scene -> BorderPane(root) -> nodes(canvas, hBox) -> Game objects(snake, food)
@@ -89,7 +90,7 @@ public class View
         imageView.setFitWidth(400);
         imageView.setFitHeight(300);
 
-        // Preserve the aspect ratio (optional)
+        // preserve the aspect ratio
         imageView.setPreserveRatio(true);
 
         // Create a responsive start button
@@ -108,10 +109,9 @@ public class View
             }
         });
 
-        displayHighScores(startingRoot);
-
         // Add the button to the startingRoot stack pane
         startingRoot.getChildren().addAll(imageView, startButton);
+        displayHighScores(startingRoot);
         StackPane.setAlignment(imageView, Pos.CENTER);
         StackPane.setAlignment(startButton, Pos.CENTER);
 
@@ -180,14 +180,22 @@ public class View
     private void displayHighScores(StackPane stackPane)
     {
         Map<Integer, String[]> scores = model.getMapHighScore();
+        String highScores = "";
 
         for (Integer entry :scores.keySet())
         {
             String value = String.format("%s %s\n",scores.get(entry)[1], scores.get(entry)[0]);
-            Label score = new Label(value);
-            stackPane.getChildren().add(score);
-            stackPane.setAlignment(Pos.CENTER);
+            highScores += value;
         }
+
+        Label highScoreLabel = new Label(highScores);
+
+        // configuring label
+        highScoreLabel.setFont(Font.font("Comic Sans MS", 15));
+        highScoreLabel.setStyle("-fx-text-fill: white; -fx-font-weight: bold;");
+
+        stackPane.getChildren().add(highScoreLabel);
+        StackPane.setAlignment(highScoreLabel, Pos.CENTER_LEFT);
     }
 
     /**
@@ -195,11 +203,18 @@ public class View
      */
     public void pausedView()
     {
+        Map<Integer, String[]> highScores = model.getMapHighScore();
+        int lowestHighest = Integer.parseInt(highScores.get(highScores.size())[0]);
+
         if(model.getPaused()){ hBox.getChildren().addAll(restartButton); }
         else { hBox.getChildren().remove(restartButton); }
 
         // handle button click event
         restartButton.setOnAction(e -> {
+
+            // recording highscore of player
+            if(model.getSnake().getScore() > lowestHighest ) { getPlayerName(); }
+
             // goes back to main menu when button is pressed reinitialising model for the new game state
             initialise(new Model(), new Controller(), stage);
         });
@@ -397,11 +412,12 @@ public class View
 
         // Event handler for the submit button
         submitButton.setOnAction(e -> {
-            // Get and sanitize the entered name
+            // check if the TextField is not empty
+            if (enteredName.isEmpty()) { getPlayerName(); }
+
+            // grabs and removes any whitespaces from the name
             enteredName = nameTextField.getText().trim();
 
-            // Check if the TextField is not empty
-            if (enteredName.isEmpty()) { getPlayerName(); }
             secondaryStage.close();
         });
 

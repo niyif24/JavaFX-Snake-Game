@@ -1,6 +1,7 @@
 package com.snake.snakegamev2;
 
 import javafx.animation.AnimationTimer;
+import javafx.application.Platform;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 
@@ -253,8 +254,12 @@ public class Controller
             }
         }
 
-        // gets players name to input into high score rank
-        view.getPlayerName();
+        // executes this code on the main application thread
+        Platform.runLater( () -> {
+            // gets players name to input into high score rank
+            view.getPlayerName();
+        });
+
         highScores.get(playerPosition)[1] = view.getEnteredName();
 
         // writes updates scores to txt file

@@ -22,7 +22,7 @@ target/
 .sts4-cache
 
 ### Test Class ###
-/src/main/java/com/snake/snakegamev2/testClass.java
+/src/main/java/com/snake/snakegamev2/textClass.java
 
 ### NetBeans ###
 /nbproject/private/
