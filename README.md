@@ -1,6 +1,5 @@
 # COMP 2013 Coursework
 
-
 # Snake Game by Oluniyi Fakoyede
 
 ## 1. Project Title + Author Name
@@ -56,6 +55,8 @@ This project is a classic Snake Game implemented in Java. The game provides a si
   - Your score is displayed when the game ends.
 
 ## 5. Credits
+
+- Git link: https://projects.cs.nott.ac.uk/psyof3/comp-2013-coursework
 
 - [List any third-party elements used in your project, including libraries, assets, etc.]
 
