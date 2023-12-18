@@ -11,8 +11,7 @@ import java.util.Map;
  *
  * @author Niyi Fakoyede
  */
-public class Model
-{
+public class Model extends SnakeMain {
     // view
     View view;
 
@@ -21,13 +20,9 @@ public class Model
 
     private Snake snake;
     private Food food;
-
     private int gameWidth; // no setter method
     private int gameHeight; // no setter method
-
-    private int[] dummyHighscore; // no getter or setter method
     private boolean paused;
-
     private static Map<Integer, String[]> highScores = new HashMap<>();
 
     // GETTERS
@@ -71,7 +66,6 @@ public class Model
     public void writeToHighScore()
     {
         String line;
-        String filePath = "com" + File.separator + "snake" + File.separator + "snakegamev2" + File.separator + "highscores.txt";
 
         try (FileWriter fileWriter = new FileWriter("src/main/java/com/snake/snakegamev2/highscores.txt");
              BufferedWriter bufferedWriter = new BufferedWriter(fileWriter)) {

@@ -12,12 +12,11 @@ import java.util.List;
  * @author Niyi Fakoyede
  */
 
-public class Snake
-{
+public class Snake extends Model {
     private int x_coord;
     private int y_coord;
-    private Image image;
-    private int width;
+    private Image image; // no getter and setter method
+    private int width; // no setter method
     private int height; // no setter method
     private boolean isAlive;
     private int speed_XY;
@@ -31,7 +30,6 @@ public class Snake
     // GETTERS
     public int getX_coord() { return x_coord; }
     public int getY_coord() { return y_coord; }
-    public Image getImage() { return image; }
     public int getWidth() { return width; }
     public int getHeight() { return height; }
     public boolean getAlive() { return isAlive; }
@@ -51,8 +49,6 @@ public class Snake
     // SETTERS
     public void setX_coord(int x) { x_coord = x; }
     public void setY_coord(int y) { y_coord = y; }
-    public void setImage(Image i) { image = i; }
-    public void setWidth(int w) { width = w; }
     public void setAlive(boolean alive) { isAlive = alive; }
     public void setSpeed_XY(int speed) { speed_XY = speed; }
     public void setLength(int l) { length = l; }

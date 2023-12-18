@@ -10,12 +10,11 @@ import java.util.Random;
  * @author Niyi Fakoyede
  */
 
-public class Food
-{
+public class Food extends Model {
     private int x_coord; // no setter method
     private int y_coord; // no setter method
-    private Image image;
-    private int width;
+    private Image image; // no getter and setter method
+    private int width; // no getter and setter method
     private int height; // no getter and setter method
     private boolean isAlive; // refers to whether a food or snake object is active
 
@@ -24,13 +23,10 @@ public class Food
     public int getX_coord() { return x_coord; }
     public int getY_coord() { return y_coord; }
     public Image getImage() { return image; }
-    public int getWidth() { return width; }
     public boolean getAlive() { return isAlive; }
     public Rectangle getRectangle()  {return new Rectangle(x_coord, y_coord, width, height);}
 
     // SETTERS
-    public void setImage(Image i) { image = i;}
-    public void setWidth(int w) { width = w; }
     public void setAlive (boolean x) { isAlive = x; }
 
     /**
@@ -42,12 +38,9 @@ public class Food
     public Food(int gameWidth, int gameHeight)
     {
         this.isAlive = true;
-
         this.image = ImageUtil.images.get(String.valueOf(new Random().nextInt(16)));
-
         this.width = (int) image.getWidth();
         this.height = (int) image.getHeight();
-
         Random random = new Random();
 
         // Setting random position for the food to be placed

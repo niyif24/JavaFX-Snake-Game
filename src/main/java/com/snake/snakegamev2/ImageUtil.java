@@ -39,6 +39,7 @@ public class ImageUtil
         images.put("15", new Image ("/food-strawberry.png"));
         images.put("16", new Image("/food-watermelon.png"));
         images.put("UI-background", new Image ("/UI-background.png"));
+        images.put("UI-background2", new Image ("/UI-background2.png"));
         images.put("game-scene-01", new Image ("/ending-screen.jpg"));
         images.put("main-menu", new Image("/snake-screen.jpg"));
     }

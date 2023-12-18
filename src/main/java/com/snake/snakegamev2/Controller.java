@@ -14,8 +14,7 @@ import java.util.Map;
  *
  * @author Niyi Fakoyede
  */
-public class Controller
-{
+public class Controller extends SnakeMain {
     private Model model;
     private View view;
     private boolean changed = false;
@@ -231,7 +230,7 @@ public class Controller
     {
         int playerPosition = 0, snakeScore = snake.getScore();
         Map<Integer, String[]> highScores = model.getMapHighScore();
-        boolean updated = false; // represents update to high score board
+        boolean updated = false; // tells us where we need to start moving high score position
         String[] storedValue, writeValue = {};
 
         // re-ordering high score within hashmap
@@ -264,7 +263,7 @@ public class Controller
     }
 
     /**
-     * Creates a new food object is food has been eaten
+     * Creates a new food object if current food has been eaten
      */
     public void getNewFood()
     {

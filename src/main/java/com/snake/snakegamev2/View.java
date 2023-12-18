@@ -30,8 +30,7 @@ import java.util.Optional;
  *
  * @author Niyi Fakoyede
  */
-public class View
-{
+public class View extends SnakeMain {
     // Model
     Model model;
     // Controller
@@ -132,7 +131,7 @@ public class View
     }
 
     /**
-     * This method provides the game view, where the users will play
+     * This method provides the game view, where the users will play the game
      *
      * @throws IOException
      */
@@ -208,6 +207,7 @@ public class View
         Map<Integer, String[]> highScores = model.getMapHighScore();
         int lowestHighest = Integer.parseInt(highScores.get(highScores.size())[0]);
 
+        // check if the game is paused and displays or removes restart button accordingly
         if(model.getPaused()){ hBox.getChildren().addAll(restartButton); }
         else { hBox.getChildren().remove(restartButton); }
 
