@@ -9,6 +9,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextInputDialog;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
@@ -22,6 +23,7 @@ import java.awt.*;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * View component of MVC design pattern
@@ -393,33 +395,28 @@ public class View
         Stage secondaryStage = new Stage();
         secondaryStage.setTitle("High Score");
 
-        // create UI components
-        Label nameLabel = new Label("You have achieved a top 10 score, enter your name:");
-       TextField nameTextField = new TextField();
-       Button submitButton = new Button("Submit");
+        // create a button to trigger the input dialog
+        Button button = new Button("Get User Input");
 
-        // Create the layout
-        VBox layout = new VBox(10);
-        layout.getChildren().addAll(nameLabel, nameTextField, submitButton);
+        // event handler for the button
+        button.setOnAction(event -> {
+            // create a TextInputDialog
+            TextInputDialog dialog = new TextInputDialog("Default Value");
+            dialog.setTitle("User Input Dialog");
+            dialog.setHeaderText("Please enter some text:");
+            dialog.setContentText("Text:");
 
-        // Center the button on the screen
-        StackPane root = new StackPane();
-        root.getChildren().add(layout);
+            // show the dialog and wait for user input
+            Optional<String> result = dialog.showAndWait();
 
-        // Set the scene
-        Scene scene = new Scene(root, 300, 200);
-        secondaryStage.setScene(scene);
-
-        // Event handler for the submit button
-        submitButton.setOnAction(e -> {
-            // check if the TextField is not empty
-            if (enteredName.isEmpty()) { getPlayerName(); }
-
-            // grabs and removes any whitespaces from the name
-            enteredName = nameTextField.getText().trim();
-
+            // process the user input
+            result.ifPresent(text -> enteredName = text);
             secondaryStage.close();
         });
+
+        // Set the scene
+        Scene scene = new Scene(button, 300, 200);
+        secondaryStage.setScene(scene);
 
         // Show the stage
         secondaryStage.show();

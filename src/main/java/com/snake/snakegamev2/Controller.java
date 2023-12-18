@@ -158,7 +158,7 @@ public class Controller
         int lowestHighest = Integer.parseInt(highScores.get(highScores.size())[0]);
 
         // checking if player a reached top 10 scores
-        if(snake.getScore() > lowestHighest) { changed = true; }
+        if(snake.getScore() > lowestHighest || snake.getScore() == 0) { changed = true; }
 
         // increments snake score and high score at the same time
         System.out.println(Integer.parseInt(highScores.get(1)[0]));
@@ -254,14 +254,11 @@ public class Controller
             }
         }
 
-        // executes this code on the main application thread
-        Platform.runLater( () -> {
-            // gets players name to input into high score rank
-            view.getPlayerName();
-        });
+        // gets players name to input into high score rank
+        view.getPlayerName();
 
         highScores.get(playerPosition)[1] = view.getEnteredName();
-
+        System.out.println("Gone past");
         // writes updates scores to txt file
         model.writeToHighScore();
     }
