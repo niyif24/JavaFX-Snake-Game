@@ -2,12 +2,11 @@ package com.snake.snakegamev2;
 
 
 import java.io.*;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Model component of the MVC design pattern
+ * Model component of the MVC design pattern, mainly holds the data associated with the program
  *
  * @author Niyi Fakoyede
  */

@@ -1,16 +1,14 @@
 package com.snake.snakegamev2;
 
 import javafx.animation.AnimationTimer;
-import javafx.application.Platform;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
-
 import java.awt.*;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Controller component of MVC design pattern
+ * Controller component of MVC design pattern, handles game logic and functionality
  *
  * @author Niyi Fakoyede
  */
