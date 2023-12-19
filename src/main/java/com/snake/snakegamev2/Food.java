@@ -10,7 +10,7 @@ import java.util.Random;
  * @author Niyi Fakoyede
  */
 
-public class Food extends Model {
+public class Food {
     private int x_coord; // no setter method
     private int y_coord; // no setter method
     private Image image; // no getter and setter method

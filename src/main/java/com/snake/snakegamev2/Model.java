@@ -10,7 +10,7 @@ import java.util.Map;
  *
  * @author Niyi Fakoyede
  */
-public class Model extends SnakeMain {
+public class Model {
     // view
     View view;
 

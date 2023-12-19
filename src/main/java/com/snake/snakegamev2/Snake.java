@@ -12,7 +12,7 @@ import java.util.List;
  * @author Niyi Fakoyede
  */
 
-public class Snake extends Model {
+public class Snake {
     private int x_coord;
     private int y_coord;
     private Image image; // no getter and setter method

@@ -12,7 +12,7 @@ import java.util.Map;
  *
  * @author Niyi Fakoyede
  */
-public class Controller extends SnakeMain {
+public class Controller {
     private Model model;
     private View view;
     private boolean changed = false;

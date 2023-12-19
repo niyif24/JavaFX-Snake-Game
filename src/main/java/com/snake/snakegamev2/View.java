@@ -25,7 +25,7 @@ import java.util.Map;
  *
  * @author Niyi Fakoyede
  */
-public class View extends SnakeMain {
+public class View {
     // Model
     Model model;
     // Controller
