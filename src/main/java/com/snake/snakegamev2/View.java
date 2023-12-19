@@ -32,7 +32,7 @@ public class View {
     Controller controller;
 
     private AnimationTimer gameLoop;
-    private Scene scene;
+    private Scene scene; // no getter or setter method
     private BorderPane root; // no getter or setter method
     private Canvas canvas; // no getter or setter method
     private HBox hBox; // no getter or setter method
@@ -43,16 +43,11 @@ public class View {
 
     // Load the image
     private Image background = ImageUtil.images.get("UI-background"); // no getter or setter method
-    private Image fail = ImageUtil.images.get("game-scene-01"); // no getter or setter method
 
     // GETTERS
     public AnimationTimer getGameLoop() { return gameLoop; }
-    public Scene getScene() { return scene; }
     public Label getScoreLabel() { return scoreLabel; }
     public Label getHighscoreLabel() { return highscoreLabel; }
-
-    // SETTERS
-    public void setScene(Scene s) { scene = s; }
 
     /**
      * Initialise the view object responsible for providing the UI for the game

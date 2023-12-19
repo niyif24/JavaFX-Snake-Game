@@ -22,7 +22,7 @@ public class Model {
     private int gameWidth; // no setter method
     private int gameHeight; // no setter method
     private int gameHighScore;
-    private String enteredName;
+    private String enteredName; // no setter method
     private boolean paused;
     private static Map<Integer, String[]> highScores;
 
@@ -41,7 +41,6 @@ public class Model {
     public void setFood(Food f) { food = f; }
     public void setGameHighScore(int score) { gameHighScore = score; }
     public void setPaused(boolean b) { paused = b; }
-    public void setEnteredName(String name) { enteredName = name; }
 
 
     /**
