@@ -135,6 +135,7 @@ public class Controller extends SnakeMain {
         {
             food.setAlive(false);
             snake.setLength(snake.getLength() + 1);
+            snake.setScore(snake.getScore() + 1);
             handleScore(snake);
 
             // increasing the speed of snake every 10 points
@@ -155,21 +156,19 @@ public class Controller extends SnakeMain {
         int lowestHighest = Integer.parseInt(highScores.get(highScores.size())[0]);
 
         // checking if player a reached top 10 scores
-        if(snake.getScore() > lowestHighest || snake.getScore() == 0) { changed = true; }
+        if(snake.getScore() > lowestHighest) { changed = true; }
 
         // increments snake score and high score at the same time
-        System.out.println(Integer.parseInt(highScores.get(1)[0]));
-        System.out.println(snake.getScore());
+        System.out.printf("High score: %d%n",Integer.parseInt(highScores.get(1)[0]));
+        System.out.printf("Score: %d%n",snake.getScore());
         if(snake.getScore() == Integer.parseInt(highScores.get(1)[0]))
         {
-            snake.setScore(snake.getScore() + 1);
+            highScores.put(1, new String[]{String.valueOf(snake.getScore()), "Placeholder"});
             score.setText("SCORE: "+snake.getScore());
             highScore.setText("HIGH SCORE: "+snake.getScore());
-            highScores.get(1)[0] = String.valueOf(snake.getScore());
         }
         else
         {
-            snake.setScore(snake.getScore() + 1);
             score.setText("SCORE: "+snake.getScore());
         }
     }
@@ -222,7 +221,7 @@ public class Controller extends SnakeMain {
 
     /**
      * Re-orders highest scores list
-     * @param snake
+     * @param snake Snake object
      */
     public void handleHighScore(Snake snake)
     {
@@ -251,12 +250,8 @@ public class Controller extends SnakeMain {
             }
         }
 
-        // gets players name to input into high score rank
-        view.getPlayerName();
-
-        highScores.get(playerPosition)[1] = view.getEnteredName();
-        System.out.println("Gone past");
-        // writes updates scores to txt file
+        System.out.println(model.getEnteredName());
+        highScores.get(playerPosition)[1] = model.getEnteredName();
         model.writeToHighScore();
     }
 

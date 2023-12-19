@@ -21,12 +21,14 @@ public class Model extends SnakeMain {
     private Food food;
     private int gameWidth; // no setter method
     private int gameHeight; // no setter method
+    private String enteredName;
     private boolean paused;
-    private static Map<Integer, String[]> highScores = new HashMap<>();
+    private static Map<Integer, String[]> highScores;
 
     // GETTERS
     public int getGameWidth() { return gameWidth; }
     public int getGameHeight() { return gameHeight; }
+    public String getEnteredName() { return enteredName; }
     public Snake getSnake() { return snake; }
     public Food getFood() { return food; }
     public Map<Integer, String[]> getMapHighScore() { return highScores; }
@@ -36,11 +38,13 @@ public class Model extends SnakeMain {
     public void setSnake(Snake s) { snake = s; }
     public void setFood(Food f) { food = f; }
     public void setPaused(boolean b) { paused = b; }
+    public void setEnteredName(String name) { enteredName = name; }
+
 
     /**
      * Model Constructor, on instantiation reads in games high scores
      */
-    public Model() { readInHighScore(); }
+    public Model() {this.highScores = new HashMap<>();  readInHighScore(); }
 
     /**
      * Initialise the model object responsible for storing all the data and state of the game
@@ -104,5 +108,34 @@ public class Model extends SnakeMain {
         } catch (IOException e) {
             e.printStackTrace(); // Handle the exception based on your application's needs
         }
+    }
+
+    /**
+     * Stores entered name of the user
+     *
+     * @param name Username to be entered by the user
+     */
+    public void setUserName(String name)
+    {
+        int number, count = 0;
+        String nameCheck;
+
+        if(name.trim().length() != 0) {enteredName = name; return; }
+        else // the case where the user has not entered anything for there username
+        {
+            for (Integer entry : highScores.keySet())
+            {
+                // grabbing name from auto generated username
+                nameCheck = highScores.get(entry)[1].substring(0, 4);
+                if (nameCheck.equals("User"))
+                {
+                    // grabbing number from auto generated username
+                    number = Integer.parseInt(highScores.get(entry)[1].substring(4));
+                    if(count < number) { count = number; }
+                }
+            }
+        }
+        enteredName = "User" + ++count;
+        System.out.println(enteredName);
     }
 }

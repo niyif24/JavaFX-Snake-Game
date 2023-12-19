@@ -6,7 +6,7 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
@@ -19,7 +19,6 @@ import java.awt.*;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 /**
  * View component of MVC design pattern
@@ -41,11 +40,6 @@ public class View extends SnakeMain {
     private Label scoreLabel; // no setter method
     private Label highscoreLabel; // no setter method
     private Button restartButton = new Button("Restart Game");
-    private String enteredName = "";
-
-    /* UI layout:
-       stage -> scene -> BorderPane(root) -> nodes(canvas, hBox) -> Game objects(snake, food)
-     */
 
     // Load the image
     private Image background = ImageUtil.images.get("UI-background"); // no getter or setter method
@@ -56,7 +50,6 @@ public class View extends SnakeMain {
     public Scene getScene() { return scene; }
     public Label getScoreLabel() { return scoreLabel; }
     public Label getHighscoreLabel() { return highscoreLabel; }
-    public String getEnteredName() { return enteredName; }
 
     // SETTERS
     public void setScene(Scene s) { scene = s; }
@@ -77,20 +70,22 @@ public class View extends SnakeMain {
         StackPane startingRoot = new StackPane();
         startingRoot.setAlignment(Pos.CENTER);
 
-        // Load an image
         Image image = ImageUtil.images.get("main-menu");
 
-        // Create an ImageView and set the image
+        TextField userNameField = new TextField();
+        userNameField.setPromptText("Enter Name: ");
+
+        // creates an ImageView and set the image
         ImageView imageView = new ImageView(image);
 
-        // Set the fit width and fit height to match the scene size
-        imageView.setFitWidth(400);
-        imageView.setFitHeight(300);
+        // preserves the aspect ratio
+        imageView.setPreserveRatio(false);
 
-        // preserve the aspect ratio
-        imageView.setPreserveRatio(true);
+        // bind the fitWidth and fitHeight properties to the StackPane's width and height
+        imageView.fitWidthProperty().bind(primaryStage.widthProperty());
+        imageView.fitHeightProperty().bind(primaryStage.heightProperty());
 
-        // Create a responsive start button
+        // create a responsive start button
         Button startButton = new Button("Start");
         startButton.setStyle("-fx-font-size: 2em;"); // Set the font size dynamically
 
@@ -100,6 +95,7 @@ public class View extends SnakeMain {
             try {
                 model.initialise(controller, this);
                 controller.initialise(model, this);
+                model.setUserName(userNameField.getText());
                 initialiseGameView();
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -107,10 +103,12 @@ public class View extends SnakeMain {
         });
 
         // Add the button to the startingRoot stack pane
-        startingRoot.getChildren().addAll(imageView, startButton);
+        startingRoot.getChildren().addAll(imageView, startButton, userNameField);
         displayHighScores(startingRoot);
         StackPane.setAlignment(imageView, Pos.CENTER);
         StackPane.setAlignment(startButton, Pos.CENTER);
+        StackPane.setAlignment(userNameField, Pos.BOTTOM_LEFT);
+        startingRoot.setStyle("-fx-padding: 10px;");
 
         // Set up the scene
         Scene scene = new Scene(startingRoot, 400, 300);
@@ -125,6 +123,10 @@ public class View extends SnakeMain {
         primaryStage.setScene(scene);
         primaryStage.show();
     }
+
+     /* UI layout:
+       stage -> scene -> BorderPane(root) -> nodes(canvas, hBox) -> Game objects(snake, food)
+     */
 
     /**
      * This method provides the game view, where the users will play the game
@@ -210,8 +212,8 @@ public class View extends SnakeMain {
         // handle button click event
         restartButton.setOnAction(e -> {
 
-            // recording highscore of player
-            if(model.getSnake().getScore() > lowestHighest ) { getPlayerName(); }
+            // recording high score of player
+            if(model.getSnake().getScore() > lowestHighest ) { controller.handleGameOver(); }
 
             // goes back to main menu when button is pressed reinitialising model for the new game state
             initialise(new Model(), new Controller(), stage);
@@ -388,33 +390,5 @@ public class View extends SnakeMain {
      */
     public void getPlayerName()
     {
-        Stage secondaryStage = new Stage();
-        secondaryStage.setTitle("High Score");
-
-        // create a button to trigger the input dialog
-        Button button = new Button("Get User Input");
-
-        // event handler for the button
-        button.setOnAction(event -> {
-            // create a TextInputDialog
-            TextInputDialog dialog = new TextInputDialog("Default Value");
-            dialog.setTitle("User Input Dialog");
-            dialog.setHeaderText("Please enter some text:");
-            dialog.setContentText("Text:");
-
-            // show the dialog and wait for user input
-            Optional<String> result = dialog.showAndWait();
-
-            // process the user input
-            result.ifPresent(text -> enteredName = text);
-            secondaryStage.close();
-        });
-
-        // Set the scene
-        Scene scene = new Scene(button, 300, 200);
-        secondaryStage.setScene(scene);
-
-        // Show the stage
-        secondaryStage.show();
     }
 }
