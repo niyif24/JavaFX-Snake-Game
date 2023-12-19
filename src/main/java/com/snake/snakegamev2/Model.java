@@ -21,6 +21,7 @@ public class Model extends SnakeMain {
     private Food food;
     private int gameWidth; // no setter method
     private int gameHeight; // no setter method
+    private int gameHighScore;
     private String enteredName;
     private boolean paused;
     private static Map<Integer, String[]> highScores;
@@ -28,6 +29,7 @@ public class Model extends SnakeMain {
     // GETTERS
     public int getGameWidth() { return gameWidth; }
     public int getGameHeight() { return gameHeight; }
+    public int getGameHighScore() { return gameHighScore; }
     public String getEnteredName() { return enteredName; }
     public Snake getSnake() { return snake; }
     public Food getFood() { return food; }
@@ -37,6 +39,7 @@ public class Model extends SnakeMain {
     // SETTERS
     public void setSnake(Snake s) { snake = s; }
     public void setFood(Food f) { food = f; }
+    public void setGameHighScore(int score) { gameHighScore = score; }
     public void setPaused(boolean b) { paused = b; }
     public void setEnteredName(String name) { enteredName = name; }
 
@@ -102,9 +105,10 @@ public class Model extends SnakeMain {
                 // splitting up the string into score and name
                 String[] scoreAndName = line.split(",");
                 highScores.put(count++, scoreAndName);
-
             }
 
+            // setting game high score
+            gameHighScore = Integer.parseInt(highScores.get(1)[0]);
         } catch (IOException e) {
             e.printStackTrace(); // Handle the exception based on your application's needs
         }

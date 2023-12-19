@@ -159,18 +159,16 @@ public class Controller extends SnakeMain {
         if(snake.getScore() > lowestHighest) { changed = true; }
 
         // increments snake score and high score at the same time
-        System.out.printf("High score: %d%n",Integer.parseInt(highScores.get(1)[0]));
+        System.out.printf("High score: %d%n",model.getGameHighScore());
         System.out.printf("Score: %d%n",snake.getScore());
-        if(snake.getScore() == Integer.parseInt(highScores.get(1)[0]))
+        if(snake.getScore() == model.getGameHighScore() || model.getGameHighScore() == 0)
         {
-            highScores.put(1, new String[]{String.valueOf(snake.getScore()), "Placeholder"});
+            System.out.println("In if");
+            model.setGameHighScore(snake.getScore() + 1);
             score.setText("SCORE: "+snake.getScore());
             highScore.setText("HIGH SCORE: "+snake.getScore());
         }
-        else
-        {
-            score.setText("SCORE: "+snake.getScore());
-        }
+        else { score.setText("SCORE: "+snake.getScore()); }
     }
 
     /**
