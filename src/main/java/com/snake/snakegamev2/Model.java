@@ -129,6 +129,8 @@ public class Model extends SnakeMain {
         {
             for (Integer entry : highScores.keySet())
             {
+                if(highScores.get(entry)[1].length() < 4){ continue; }
+
                 // grabbing name from auto generated username
                 nameCheck = highScores.get(entry)[1].substring(0, 4);
                 if (nameCheck.equals("User"))
