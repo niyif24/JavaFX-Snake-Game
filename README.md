@@ -39,7 +39,11 @@ This project is a classic Snake Game implemented in Java. The game provides a si
 
   Navigate to program entry point file (SnakeMain) and run the program is desired IDE
 
-  Make sure you have [dependencies] installed. If not, install them using:
+  Make sure you have [dependencies] installed.
+  
+  You will need to run the program as JavaFX project with Maven as the build tool and place the folders
+  in the source code folder of the coursework submission into the project.
+
 
 
 2. Enjoy the Snake Game!
@@ -56,9 +60,9 @@ This project is a classic Snake Game implemented in Java. The game provides a si
   - Your score is displayed when the game ends.
 
 ## 5. Credits
-
+- Git link: https://projects.cs.nott.ac.uk/psyof3/comp-2013-coursework
+- 
 - [List any third-party elements used in your project, including libraries, assets, etc.]
 
   Example:
-  - Sound effects from [SoundSource](https://www.soundsource.com/)
-  - Icon set by [FontAwesome](https://fontawesome.com/)
+  - Sound effects from [voicy](https://www.voicy.network/)

@@ -1,0 +1,50 @@
+package com.snake.snakegamev2;
+
+import javafx.scene.image.Image;
+import javafx.scene.shape.Rectangle;
+import java.util.Random;
+
+/**
+ * Food game object
+ *
+ * @author Niyi Fakoyede
+ */
+
+public class Food {
+    private int x_coord; // no setter method
+    private int y_coord; // no setter method
+    private Image image; // no getter and setter method
+    private int width; // no getter and setter method
+    private int height; // no getter and setter method
+    private boolean isAlive; // refers to whether a food or snake object is active
+
+    // GETTERS
+
+    public int getX_coord() { return x_coord; }
+    public int getY_coord() { return y_coord; }
+    public Image getImage() { return image; }
+    public boolean getAlive() { return isAlive; }
+    public Rectangle getRectangle()  {return new Rectangle(x_coord, y_coord, width, height);}
+
+    // SETTERS
+    public void setAlive (boolean x) { isAlive = x; }
+
+    /**
+     * Constructor method of food object
+     *
+     * @param gameWidth Used to get the range to place the food in a random X co-ordinate
+     * @param gameHeight Used to get the range place the food in a random Y co-ordinate
+     */
+    public Food(int gameWidth, int gameHeight)
+    {
+        this.isAlive = true;
+        this.image = ImageUtil.images.get(String.valueOf(new Random().nextInt(16)));
+        this.width = (int) image.getWidth();
+        this.height = (int) image.getHeight();
+        Random random = new Random();
+
+        // Setting random position for the food to be placed
+        this.x_coord = (random.nextInt(gameWidth - width));
+        this.y_coord = (random.nextInt(gameHeight - height));
+    }
+}
