@@ -61,5 +61,4 @@ This project is a classic Snake Game implemented in Java. The game provides a si
 - [List any third-party elements used in your project, including libraries, assets, etc.]
 
   Example:
-  - Sound effects from [SoundSource](https://www.soundsource.com/)
-  - Icon set by [FontAwesome](https://fontawesome.com/)
+  - Sound effects from [voicy](https://www.voicy.network/)

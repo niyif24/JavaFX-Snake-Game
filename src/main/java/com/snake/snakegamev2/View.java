@@ -36,7 +36,7 @@ public class View {
     private BorderPane root; // no getter or setter method
     private Canvas canvas; // no getter or setter method
     private HBox hBox; // no getter or setter method
-    private Stage stage; // no getter or setter method
+    private Stage stage; // no setter method
     private Label scoreLabel; // no setter method
     private Label highscoreLabel; // no setter method
     private Button restartButton = new Button("Restart Game");
@@ -48,6 +48,7 @@ public class View {
     public AnimationTimer getGameLoop() { return gameLoop; }
     public Label getScoreLabel() { return scoreLabel; }
     public Label getHighscoreLabel() { return highscoreLabel; }
+    public Stage getStage() { return stage; }
 
     /**
      * Initialise the view object responsible for providing the UI for the game
@@ -163,6 +164,7 @@ public class View {
 
         stage.setTitle("Snake Game");
         stage.setScene(scene);
+        controller.playSound(model.getGameSoundPath(), true);
         stage.show();
 
         startGameLoop(gc);

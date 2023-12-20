@@ -3,7 +3,11 @@ package com.snake.snakegamev2;
 import javafx.animation.AnimationTimer;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import javafx.stage.Stage;
 import java.awt.*;
+import java.io.File;
 import java.util.List;
 import java.util.Map;
 
@@ -133,6 +137,7 @@ public class Controller {
         // check if the bounds of the rectangles (food and snake) intersect
         if (snake.getRectangle().getBoundsInParent().intersects(food.getRectangle().getBoundsInParent()) && food.getAlive() && snake.getAlive())
         {
+            playSound(model.getFoodSoundPath(), false);
             food.setAlive(false);
             snake.setLength(snake.getLength() + 1);
             snake.setScore(snake.getScore() + 1);
@@ -264,6 +269,29 @@ public class Controller {
         {
             Food f = new Food(model.getGameWidth(), model.getGameHeight());
             model.setFood(f);
+        }
+    }
+
+    /**
+     * Plays game sound effects
+     *
+     * @param filePath path for sound to be played from
+     */
+    public void playSound(String filePath, boolean playAllTime)
+    {
+        Stage stage = view.getStage();
+
+        Media sound = new Media(new File(filePath).toURI().toString());
+        MediaPlayer mediaPlayer = new MediaPlayer(sound);
+
+        mediaPlayer.play();
+
+        // Start playing the sound
+        if(playAllTime)
+        {
+            mediaPlayer.setVolume(0.1);
+            mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+            stage.setOnCloseRequest(event -> mediaPlayer.stop());
         }
     }
 }

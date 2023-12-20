@@ -23,6 +23,8 @@ public class Model {
     private int gameHeight; // no setter method
     private int gameHighScore;
     private String enteredName; // no setter method
+    private String gameSoundPath = "src/main/resources/frogger.mp3"; // no setter method
+    private String foodSoundPath = "src/main/resources/food-eaten.mp4"; // no setter method
     private boolean paused;
     private static Map<Integer, String[]> highScores;
 
@@ -31,6 +33,8 @@ public class Model {
     public int getGameHeight() { return gameHeight; }
     public int getGameHighScore() { return gameHighScore; }
     public String getEnteredName() { return enteredName; }
+    public String getGameSoundPath() { return gameSoundPath; }
+    public String getFoodSoundPath() { return foodSoundPath; }
     public Snake getSnake() { return snake; }
     public Food getFood() { return food; }
     public Map<Integer, String[]> getMapHighScore() { return highScores; }
