@@ -164,7 +164,7 @@ public class View {
 
         stage.setTitle("Snake Game");
         stage.setScene(scene);
-        controller.playSound(model.getGameSoundPath(), true);
+        // controller.playSound(model.getGameSoundPath(), true);
         stage.show();
 
         startGameLoop(gc);

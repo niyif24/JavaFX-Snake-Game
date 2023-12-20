@@ -127,7 +127,7 @@ public class Model {
         int number, count = 0;
         String nameCheck;
 
-        if(name.trim().length() != 0) {enteredName = name; return; }
+        if(name.trim().length() != 0) { enteredName = name; return; }
         else // the case where the user has not entered anything for there username
         {
             for (Integer entry : highScores.keySet())

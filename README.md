@@ -39,7 +39,7 @@ This project is a classic Snake Game implemented in Java. The game provides a si
 
   Navigate to program entry point file (SnakeMain) and run the program is desired IDE
 
-  Make sure you have [dependencies] installed. If not, install them using:
+  Make sure you have [dependencies] installed.
 
 
 2. Enjoy the Snake Game!
