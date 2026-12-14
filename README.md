@@ -1,68 +1,56 @@
-# COMP 2013 Coursework
+# JavaFX Snake Game
 
-
-# Snake Game by Oluniyi Fakoyede
-
-## 1. Project Title + Author Name
-
-**Project Title:** Snake Game  
 **Author:** Oluniyi Fakoyede
-
-## 2. Brief Project Description
 
 This project is a classic Snake Game implemented in Java. The game provides a simple yet entertaining experience where players control a snake to eat food and grow longer while avoiding collisions with the walls and the snake's own tail.
 
-## 3. How to Install and Run the Project
+## Getting Started
+
+### Requirements
+
+- JDK 20 or later, with the `JAVA_HOME` environment variable pointing to it
+
+Maven and JavaFX don't need to be installed separately. The included Maven wrapper downloads them on the first run.
 
 ### Installation
 
-1. Clone the repository to your local machine:
-
-    ```bash
-    git clone https://github.com/niyif24/JavaFX-Snake-Game
-    ```
-
-2. Navigate to the project directory:
-
-    ```bash
-    cd src
-    cd main
-    cd java
-    cd com
-    cd snake
-    cd snakegamev2
-    ```
+```bash
+git clone https://github.com/niyif24/JavaFX-Snake-Game
+cd JavaFX-Snake-Game
+```
 
 ### Running the Game
 
-1. Run the game script:
+Run these commands from the project's root folder, as the game loads its sounds and high scores using paths relative to it.
 
-  Navigate to program entry point file (SnakeMain) and run the program is desired IDE
+On Windows:
 
-  Make sure you have [dependencies] installed.
-  
-  You will need to run the program as JavaFX project with Maven as the build tool and place the folders
-  in the source code folder of the coursework submission into the project.
+```bash
+.\mvnw.cmd javafx:run
+```
 
+On macOS or Linux:
 
+```bash
+sh mvnw javafx:run
+```
 
-2. Enjoy the Snake Game!
+You can also open the project in an IDE such as IntelliJ IDEA as a Maven project and run `SnakeMain`.
 
-## 4. How to Use the Project (How to Play the Game)
+## How to Play
 
-- **Controls:**
-  - Use the arrow keys (Up, Down, Left, Right) to control the snake's direction.
-  - Try to eat the food (designated by a symbol) to grow longer.
-  - Avoid collisions with the walls and the snake's own tail.
+Enter a name on the main menu, or leave it blank to be given one, then press **Start**.
 
-- **Game Over:**
-  - The game ends if the snake collides with the walls or its own tail.
-  - Your score is displayed when the game ends.
+| Key | Action |
+| --- | --- |
+| Arrow keys | Change the snake's direction |
+| P | Pause or resume the game |
 
-## 5. Credits
-- Git link: https://github.com/niyif24/JavaFX-Snake-Game
-- 
-- [List any third-party elements used in your project, including libraries, assets, etc.]
+- Each piece of fruit is worth one point and makes the snake longer.
+- The snake speeds up every 10 points.
+- The game ends if the snake hits a wall or its own tail.
+- The top 10 scores are saved and shown on the main menu.
 
-  Example:
-  - Sound effects from [voicy](https://www.voicy.network/)
+## Credits
+
+- Sound effects from [Voicy](https://www.voicy.network/)
