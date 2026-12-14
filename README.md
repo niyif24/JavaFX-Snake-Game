@@ -19,7 +19,7 @@ This project is a classic Snake Game implemented in Java. The game provides a si
 1. Clone the repository to your local machine:
 
     ```bash
-    git clone https://projects.cs.nott.ac.uk/psyof3/comp-2013-coursework
+    git clone https://github.com/niyif24/JavaFX-Snake-Game
     ```
 
 2. Navigate to the project directory:
@@ -60,7 +60,7 @@ This project is a classic Snake Game implemented in Java. The game provides a si
   - Your score is displayed when the game ends.
 
 ## 5. Credits
-- Git link: https://projects.cs.nott.ac.uk/psyof3/comp-2013-coursework
+- Git link: https://github.com/niyif24/JavaFX-Snake-Game
 - 
 - [List any third-party elements used in your project, including libraries, assets, etc.]
 
