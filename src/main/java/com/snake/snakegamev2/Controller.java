@@ -167,9 +167,7 @@ public class Controller {
         System.out.printf("High score: %d%n",model.getGameHighScore());
         System.out.printf("Score: %d%n",snake.getScore());
         if(snake.getScore() == model.getGameHighScore() || model.getGameHighScore() == 0)
-        {
-            System.out.println("In if");
-            model.setGameHighScore(snake.getScore() + 1);
+        { System.out.println("In if"); model.setGameHighScore(snake.getScore() + 1);
             score.setText("SCORE: "+snake.getScore());
             highScore.setText("HIGH SCORE: "+snake.getScore());
         }

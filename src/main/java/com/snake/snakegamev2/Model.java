@@ -134,11 +134,11 @@ public class Model {
             {
                 if(highScores.get(entry)[1].length() < 4){ continue; }
 
-                // grabbing name from auto generated username
+                // getting name from auto generated username
                 nameCheck = highScores.get(entry)[1].substring(0, 4);
                 if (nameCheck.equals("User"))
                 {
-                    // grabbing number from auto generated username
+                    // getting number from auto generated username
                     number = Integer.parseInt(highScores.get(entry)[1].substring(4));
                     if(count < number) { count = number; }
                 }

@@ -9,8 +9,5 @@
         <module name="snake-game-v2" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="snake-game-v2" target="20" />
-    </bytecodeTargetLevel>
   </component>
 </project>
